@@ -1,0 +1,383 @@
+/* ===== Task Manager — Redesigned with Premium Animations ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #060a14;
+    font-family: 'DM Sans', sans-serif;
+    padding: 24px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ── Animated ambient blobs ─────────────────────────── */
+
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 0;
+    pointer-events: none;
+    animation: blobFloat 10s ease-in-out infinite;
+}
+
+body::before {
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, #5b21b6 0%, transparent 70%);
+    top: -180px;
+    left: -160px;
+}
+
+body::after {
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, #0e7490 0%, transparent 70%);
+    bottom: -150px;
+    right: -120px;
+    animation-delay: 5s;
+}
+
+.blob-mid {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #be185d 0%, transparent 70%);
+    filter: blur(100px);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: blobFloat 10s ease-in-out infinite;
+    animation-delay: 2.5s;
+    opacity: 0.4;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes blobFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%       { transform: translateY(30px) scale(1.05); }
+}
+
+/* ── Main card ──────────────────────────────────────── */
+
+.container {
+    width: 100%;
+    max-width: 460px;
+    padding: 36px 32px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    position: relative;
+    z-index: 1;
+    animation: cardIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+@keyframes cardIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Headings ───────────────────────────────────────── */
+
+h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, #fff 30%, rgba(255,255,255,0.55));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+
+/* ── Input row ──────────────────────────────────────── */
+
+.input-row {
+    display: flex;
+    gap: 10px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+    min-width: 0;
+}
+
+input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.28);
+}
+
+input[type="text"]:focus {
+    border-color: rgba(139, 92, 246, 0.7);
+    background: rgba(139, 92, 246, 0.1);
+    box-shadow: 0 0 0 3px rgba(139,92,246,0.18), 0 0 20px rgba(139,92,246,0.15);
+    transform: translateY(-1px);
+}
+
+/* ── Add button ─────────────────────────────────────── */
+
+#addTaskButton {
+    padding: 14px 18px;
+    background: #7c3aed;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s ease;
+}
+
+#addTaskButton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+#addTaskButton:hover {
+    background: #6d28d9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.45);
+}
+
+#addTaskButton:hover::after { opacity: 1; }
+#addTaskButton:active { transform: scale(0.96); }
+
+/* ── Task list ──────────────────────────────────────── */
+
+#taskList {
+    list-style: none;
+    margin: 24px 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ── Task item ──────────────────────────────────────── */
+
+#taskList li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.94rem;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: taskIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+#taskList li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, #7c3aed, #06b6d4);
+    border-radius: 2px 0 0 2px;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+#taskList li:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(5px);
+}
+
+#taskList li:hover::before { transform: scaleY(1); }
+
+@keyframes taskIn {
+    from { opacity: 0; transform: translateX(-24px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.task-removing {
+    animation: taskOut 0.35s cubic-bezier(0.55, 0, 1, 0.45) forwards !important;
+}
+
+@keyframes taskOut {
+    to { opacity: 0; transform: translateX(30px) scaleY(0.6); }
+}
+
+/* ── Checkbox ───────────────────────────────────────── */
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #7c3aed;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+input[type="checkbox"]:checked { transform: scale(1.15); }
+
+.hidden { display: none; }
+
+/* ── Action buttons ─────────────────────────────────── */
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.87rem;
+    letter-spacing: 0.02em;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#selectTask {
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    color: #22d3ee;
+}
+
+#selectTask:hover {
+    background: rgba(6, 182, 212, 0.2);
+    border-color: #06b6d4;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(6, 182, 212, 0.25);
+}
+
+#selectTask.active {
+    background: rgba(6, 182, 212, 0.25);
+    border-color: #22d3ee;
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.25);
+}
+
+#deleteTask {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
+
+#deleteTask:hover {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: #ef4444;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.25);
+}
+
+button:active { transform: scale(0.96) !important; }
+
+/* ── Empty state ────────────────────────────────────── */
+
+.empty-state {
+    text-align: center;
+    padding: 28px 0 4px;
+    color: rgba(255, 255, 255, 0.18);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ── Task counter ───────────────────────────────────── */
+
+.task-counter {
+    text-align: center;
+    margin-top: 16px;
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 0.76rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.task-counter span {
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+
+@media (max-width: 480px) {
+    .container {
+        padding: 24px 20px;
+        border-radius: 22px;
+    }
+
+    h1 { font-size: 1.65rem; }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .input-row {
+        flex-direction: column;
+    }
+
+    #addTaskButton {
+        width: 100%;
+    }
+}

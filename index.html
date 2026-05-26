@@ -4,28 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task Manager</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            padding: 20px;
-        }
-
-        li {
-            margin: 10px 0;
-        }
-
-        .hidden {
-            display: none;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Task Manager</h1>
-    <input type="text" id="taskInput" placeholder="Enter a new task">
-    <button id="addTaskButton">Add Task</button>
-    <ul id="taskList"></ul>
-    <button id="selectTask">Select Task</button>
-    <button id="deleteTask">Delete Task</button>
+    <div class="blob-mid"></div>
+    <div class="container">
+        <h1>Task Manager</h1>
+        <p class="subtitle">Stay organised · Stay ahead</p>
+        <div class="input-row">
+            <input type="text" id="taskInput" placeholder="What needs to be done?">
+            <button id="addTaskButton">+ Add</button>
+        </div>
+        <ul id="taskList"></ul>
+        <div class="buttons">
+            <button id="selectTask">☑ Select</button>
+            <button id="deleteTask">✕ Delete</button>
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
